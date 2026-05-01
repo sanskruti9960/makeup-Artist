@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Priya Sharma | Bridal Makeup Artist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@200;300;400;500&family=Great+Vibes&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --pink: #d4547a;
+    --pink-light: #e8839f;
+    --pink-bright: #ff6b95;
+    --pink-dark: #b03a5e;
+    --black: #0c0c0c;
+    --black2: #141414;
+    --black3: #1c1c1c;
+    --black4: #242424;
+    --white: #ffffff;
+    --white80: rgba(255,255,255,0.8);
+    --white40: rgba(255,255,255,0.4);
+    --white10: rgba(255,255,255,0.07);
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white80); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--black2); }
+  ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 2px; }
+
+  .cursor { width: 8px; height: 8px; background: var(--pink-bright); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99999; transition: transform 0.1s; }
+  .cursor-ring { width: 32px; height: 32px; border: 1.5px solid var(--pink); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99998; transition: transform 0.35s cubic-bezier(.25,.46,.45,.94), width 0.3s, height 0.3s; opacity: 0.5; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 24px 64px; display: flex; align-items: center; justify-content: space-between; transition: all 0.4s; }
+  nav.scrolled { background: rgba(12,12,12,0.97); backdrop-filter: blur(20px); padding: 16px 64px; border-bottom: 1px solid rgba(212,84,122,0.12); }
+  .nav-logo { font-family: 'Great Vibes', cursive; font-size: 2rem; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--pink); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { color: var(--white80); text-decoration: none; font-size: 0.72rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; transition: color 0.3s; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1.5px; background: var(--pink); transition: width 0.3s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta { background: var(--pink); color: var(--white); padding: 11px 28px; border-radius: 2px; text-decoration: none; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; transition: all 0.3s; display: flex; align-items: center; gap: 8px; }
+  .nav-cta:hover { background: var(--pink-light); transform: translateY(-1px); }
+  .nav-cta svg { width: 15px; height: 15px; fill: white; }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 140px 64px 80px; position: relative; z-index: 2; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--pink); margin-bottom: 28px; opacity: 0; animation: fadeUp 0.7s 0.4s forwards; }
+  .hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--pink); }
+  .hero-h1 { font-family: 'Playfair Display', serif; font-size: clamp(3.2rem, 5.5vw, 5.5rem); font-weight: 900; line-height: 1.02; color: var(--white); margin-bottom: 10px; opacity: 0; animation: fadeUp 0.7s 0.55s forwards; }
+  .hero-h1 em { font-style: italic; color: var(--pink); display: block; font-weight: 400; font-size: 0.75em; }
+  .hero-sub { font-size: 0.95rem; line-height: 1.85; color: var(--white40); max-width: 400px; margin: 24px 0 44px; opacity: 0; animation: fadeUp 0.7s 0.75s forwards; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.7s 0.9s forwards; }
+  .btn-pink { background: var(--pink); color: var(--white); padding: 15px 36px; border-radius: 2px; text-decoration: none; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; transition: all 0.35s; }
+  .btn-pink:hover { background: var(--pink-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(212,84,122,0.4); }
+  .btn-outline { border: 1px solid rgba(255,255,255,0.2); color: var(--white80); padding: 14px 36px; border-radius: 2px; text-decoration: none; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; transition: all 0.35s; }
+  .btn-outline:hover { border-color: var(--pink); color: var(--pink); transform: translateY(-2px); }
+  .hero-stats { display: flex; gap: 40px; margin-top: 64px; opacity: 0; animation: fadeUp 0.7s 1.05s forwards; }
+  .hstat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--white); line-height: 1; }
+  .hstat-num span { color: var(--pink); }
+  .hstat-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white40); margin-top: 5px; }
+  .hero-right { position: relative; overflow: hidden; }
+  .hero-right::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--black) 0%, transparent 30%); z-index: 2; pointer-events: none; }
+  .hero-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; animation: heroReveal 1.2s 0.2s cubic-bezier(.25,.46,.45,.94) both; filter: saturate(0.85); }
+  @keyframes heroReveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0% 0 0); } }
+  .hero-accent { position: absolute; bottom: 50px; left: 30px; z-index: 3; background: var(--pink); padding: 20px 24px; border-radius: 2px; opacity: 0; animation: fadeUp 0.7s 1.2s forwards; }
+  .hero-accent p { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 4px; }
+  .hero-accent strong { font-size: 1rem; color: white; font-weight: 500; }
+  .hero-scroll { position: absolute; bottom: 36px; left: 64px; display: flex; align-items: center; gap: 14px; z-index: 3; opacity: 0; animation: fadeUp 0.7s 1.4s forwards; }
+  .scroll-dot { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; animation: bounce 2s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(5px)} }
+  .hero-scroll span { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--white40); }
+
+  /* MARQUEE STRIP */
+  .intro-strip { background: var(--black3); padding: 22px 0; border-top: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04); overflow: hidden; }
+  .strip-track { display: flex; gap: 60px; align-items: center; width: max-content; animation: marquee 22s linear infinite; }
+  .strip-item { display: flex; align-items: center; gap: 12px; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white40); flex-shrink: 0; }
+  .strip-dot { width: 5px; height: 5px; background: var(--pink); border-radius: 50%; }
+  @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* SECTIONS */
+  section { padding: 120px 64px; }
+  .sec-label { font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--pink); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+  .sec-label::before { content: ''; width: 28px; height: 1px; background: var(--pink); }
+  .sec-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 700; color: var(--white); line-height: 1.12; margin-bottom: 16px; }
+  .sec-title em { font-style: italic; color: var(--pink); font-weight: 400; }
+  .sec-line { width: 50px; height: 2px; background: linear-gradient(90deg, var(--pink), transparent); margin-bottom: 56px; }
+
+  /* SERVICES */
+  #services { background: var(--black2); }
+  .svc-top { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 60px; gap: 40px; }
+  .svc-top-p { max-width: 340px; font-size: 0.88rem; line-height: 1.85; color: var(--white40); }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .scard { position: relative; overflow: hidden; aspect-ratio: 2/3; cursor: pointer; }
+  .scard img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(.25,.46,.45,.94), filter 0.5s; filter: brightness(0.5) saturate(0.7); }
+  .scard:hover img { transform: scale(1.06); filter: brightness(0.38) saturate(0.6); }
+  .scard-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,12,12,0.98) 0%, rgba(12,12,12,0.3) 55%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 32px 28px; }
+  .scard-num { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; color: rgba(212,84,122,0.1); line-height: 1; position: absolute; top: 20px; right: 20px; transition: color 0.4s; }
+  .scard:hover .scard-num { color: rgba(212,84,122,0.2); }
+  .scard-icon { width: 44px; height: 44px; border-radius: 2px; background: var(--pink); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 16px; transition: transform 0.3s; }
+  .scard:hover .scard-icon { transform: scale(1.1) rotate(-3deg); }
+  .scard-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--white); margin-bottom: 10px; transition: color 0.3s; }
+  .scard:hover .scard-name { color: var(--pink-light); }
+  .scard-desc { font-size: 0.8rem; line-height: 1.7; color: var(--white40); max-height: 0; overflow: hidden; transition: max-height 0.5s ease, opacity 0.4s; opacity: 0; }
+  .scard:hover .scard-desc { max-height: 80px; opacity: 1; }
+  .scard-more { margin-top: 18px; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink); display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateX(-10px); transition: opacity 0.3s 0.1s, transform 0.3s 0.1s; }
+  .scard-more::after { content: '→'; }
+  .scard:hover .scard-more { opacity: 1; transform: translateX(0); }
+
+  /* GALLERY */
+  #gallery { padding: 120px 0; background: var(--black); }
+  .gal-head { padding: 0 64px; margin-bottom: 60px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .gal-link { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink); text-decoration: none; display: flex; align-items: center; gap: 8px; transition: gap 0.3s; }
+  .gal-link:hover { gap: 14px; }
+  .gal-wrap { overflow: hidden; position: relative; }
+  .gal-wrap::before, .gal-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 5; pointer-events: none; }
+  .gal-wrap::before { left: 0; background: linear-gradient(90deg, var(--black), transparent); }
+  .gal-wrap::after { right: 0; background: linear-gradient(-90deg, var(--black), transparent); }
+  .gtrack { display: flex; gap: 12px; width: max-content; }
+  .gtrack.r1 { animation: gs 30s linear infinite; }
+  .gtrack.r2 { animation: gsr 36s linear infinite; margin-top: 12px; }
+  .gtrack:hover { animation-play-state: paused; }
+  @keyframes gs { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  @keyframes gsr { 0%{transform:translateX(-50%)} 100%{transform:translateX(0)} }
+  .gitem { width: 280px; height: 380px; flex-shrink: 0; overflow: hidden; border-radius: 2px; position: relative; cursor: pointer; }
+  .gitem img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease, filter 0.5s; filter: saturate(0.8) brightness(0.9); }
+  .gitem:hover img { transform: scale(1.06); filter: saturate(1.1) brightness(1); }
+  .gitem-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,12,12,0.85) 0%, transparent 55%); opacity: 0; transition: opacity 0.4s; display: flex; align-items: flex-end; padding: 18px; }
+  .gitem:hover .gitem-ov { opacity: 1; }
+  .gitem-lbl { font-family: 'Playfair Display', serif; font-size: 0.9rem; font-style: italic; color: var(--white); }
+
+  /* ABOUT */
+  #about { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; background: var(--black2); }
+  .abt-imgs { position: relative; height: 620px; }
+  .abt-main { position: absolute; left: 0; top: 0; width: 72%; height: 90%; object-fit: cover; border-radius: 2px; filter: saturate(0.85); }
+  .abt-sec { position: absolute; right: 0; bottom: 0; width: 52%; height: 60%; object-fit: cover; border-radius: 2px; border: 4px solid var(--black2); filter: saturate(0.85); }
+  .abt-badge { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: var(--pink); padding: 22px 20px; border-radius: 2px; text-align: center; box-shadow: 0 20px 60px rgba(212,84,122,0.4); z-index: 3; }
+  .abt-badge-n { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: white; line-height: 1; }
+  .abt-badge-t { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-top: 6px; }
+  .abt-quote { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-style: italic; color: var(--white); line-height: 1.6; padding-left: 20px; border-left: 3px solid var(--pink); margin-bottom: 28px; }
+  .abt-text { font-size: 0.88rem; line-height: 1.9; color: var(--white40); margin-bottom: 18px; }
+  .abt-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0; }
+  .atag { padding: 7px 16px; border: 1px solid rgba(212,84,122,0.25); color: var(--pink-light); font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; border-radius: 2px; transition: all 0.3s; }
+  .atag:hover { background: rgba(212,84,122,0.1); border-color: var(--pink); }
+  .brand-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 28px; }
+  .brand-lbl { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white40); }
+  .brand-n { font-size: 0.85rem; color: var(--white40); letter-spacing: 0.1em; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--black3); }
+  .testi-hd { text-align: center; margin-bottom: 60px; }
+  .testi-hd .sec-label { justify-content: center; }
+  .testi-hd .sec-label::before { display: none; }
+  .testi-hd .sec-line { margin: 0 auto; }
+  .tgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .tcard { background: var(--black2); padding: 36px 32px; border: 1px solid rgba(255,255,255,0.04); border-radius: 2px; position: relative; overflow: hidden; transition: all 0.45s; }
+  .tcard::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--pink); transform: scaleX(0); transform-origin: left; transition: transform 0.45s; }
+  .tcard:hover { border-color: rgba(212,84,122,0.15); transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+  .tcard:hover::before { transform: scaleX(1); }
+  .tcard-stars { color: var(--pink); font-size: 0.85rem; letter-spacing: 3px; margin-bottom: 18px; }
+  .tcard-q { font-family: 'Playfair Display', serif; font-size: 4.5rem; color: rgba(212,84,122,0.1); line-height: 0.6; margin-bottom: 18px; display: block; }
+  .tcard-text { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: var(--white80); line-height: 1.75; margin-bottom: 26px; }
+  .tcard-auth { display: flex; align-items: center; gap: 12px; }
+  .tavatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--pink); }
+  .tname { font-size: 0.85rem; font-weight: 500; color: var(--white); }
+  .tevent { font-size: 0.68rem; color: var(--pink); letter-spacing: 0.1em; margin-top: 2px; }
+
+  /* CONTACT */
+  #contact { background: var(--black2); }
+  .cwrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 80px; margin-top: 0; }
+  .cleft h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--white); margin-bottom: 16px; }
+  .cleft p { font-size: 0.88rem; line-height: 1.85; color: var(--white40); margin-bottom: 40px; }
+  .cdetails { display: flex; flex-direction: column; gap: 18px; }
+  .citem { display: flex; align-items: flex-start; gap: 14px; }
+  .cicon { width: 38px; height: 38px; border-radius: 2px; background: rgba(212,84,122,0.1); border: 1px solid rgba(212,84,122,0.2); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; transition: all 0.3s; }
+  .citem:hover .cicon { background: var(--pink); }
+  .clbl { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pink); margin-bottom: 3px; }
+  .cval { font-size: 0.85rem; color: var(--white80); }
+  .wa-cta { display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: white; padding: 15px 28px; border-radius: 2px; margin-top: 32px; text-decoration: none; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; transition: all 0.35s; box-shadow: 0 8px 28px rgba(37,211,102,0.25); }
+  .wa-cta:hover { background: #22c55e; transform: translateY(-2px); box-shadow: 0 14px 40px rgba(37,211,102,0.4); }
+  .wa-cta svg { width: 18px; height: 18px; fill: white; }
+  .bform { background: var(--black3); padding: 48px 44px; border-radius: 2px; border: 1px solid rgba(255,255,255,0.05); }
+  .bform h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--white); margin-bottom: 32px; font-weight: 700; }
+  .bform h3 em { font-style: italic; color: var(--pink); }
+  .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .fg { margin-bottom: 18px; }
+  .fg label { display: block; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink); margin-bottom: 8px; }
+  .fg input, .fg select, .fg textarea { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: var(--white80); padding: 13px 15px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 300; border-radius: 2px; outline: none; transition: border-color 0.3s, background 0.3s; -webkit-appearance: none; }
+  .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--pink); background: rgba(212,84,122,0.05); }
+  .fg select option { background: var(--black3); }
+  .fg textarea { resize: none; height: 95px; }
+  .fsub { width: 100%; padding: 16px; background: var(--pink); color: white; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; border-radius: 2px; margin-top: 8px; transition: all 0.35s; }
+  .fsub:hover { background: var(--pink-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(212,84,122,0.4); }
+
+  /* FOOTER */
+  footer { background: var(--black); border-top: 1px solid rgba(255,255,255,0.05); padding: 64px; }
+  .ftop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .flogo { font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--white); text-decoration: none; }
+  .flogo span { color: var(--pink); }
+  .flinks { display: flex; gap: 36px; list-style: none; }
+  .flinks a { color: var(--white40); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s; }
+  .flinks a:hover { color: var(--white); }
+  .fsocial { display: flex; gap: 12px; }
+  .fsoc { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,0.1); border-radius: 2px; display: flex; align-items: center; justify-content: center; color: var(--white40); text-decoration: none; font-size: 0.85rem; transition: all 0.3s; }
+  .fsoc:hover { border-color: var(--pink); color: var(--pink); background: rgba(212,84,122,0.08); }
+  .fbot { display: flex; align-items: center; justify-content: space-between; }
+  .fcopy { font-size: 0.72rem; color: rgba(255,255,255,0.2); letter-spacing: 0.08em; }
+  .fmade { font-size: 0.72rem; color: rgba(255,255,255,0.15); }
+  .fmade span { color: var(--pink); }
+
+  /* WHATSAPP FLOAT */
+  .wa-float { position: fixed; bottom: 32px; right: 32px; z-index: 999; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 28px rgba(37,211,102,0.45); text-decoration: none; animation: waPop 2.5s infinite; transition: transform 0.3s; }
+  .wa-float:hover { transform: scale(1.12); animation: none; }
+  .wa-float svg { width: 26px; height: 26px; fill: white; }
+  @keyframes waPop { 0%,100%{box-shadow:0 8px 28px rgba(37,211,102,0.45),0 0 0 0 rgba(37,211,102,0.3)} 50%{box-shadow:0 8px 28px rgba(37,211,102,0.45),0 0 0 16px rgba(37,211,102,0)} }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+  .rv { opacity:0; transform:translateY(36px); transition: opacity 0.75s ease, transform 0.75s ease; }
+  .rv.in { opacity:1; transform:translateY(0); }
+  .rvl { opacity:0; transform:translateX(-36px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .rvl.in { opacity:1; transform:translateX(0); }
+  .rvr { opacity:0; transform:translateX(36px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .rvr.in { opacity:1; transform:translateX(0); }
+
+  @media(max-width:900px){
+    nav{padding:18px 24px;} nav.scrolled{padding:12px 24px;} .nav-links{display:none;}
+    #hero{grid-template-columns:1fr;min-height:auto;}
+    .hero-left{padding:120px 24px 60px;} .hero-right{height:70vw;}
+    .hero-stats{gap:24px;} section{padding:80px 24px;}
+    .svc-grid{grid-template-columns:1fr 1fr;}
+    #about{grid-template-columns:1fr;gap:40px;} .abt-imgs{height:380px;} .abt-sec{display:none;}
+    .tgrid{grid-template-columns:1fr;}
+    .cwrap{grid-template-columns:1fr;}
+    .ftop{flex-direction:column;gap:32px;text-align:center;} .flinks{flex-wrap:wrap;justify-content:center;}
+    footer{padding:40px 24px;} .fbot{flex-direction:column;gap:8px;text-align:center;}
+    .bform{padding:32px 24px;} .frow{grid-template-columns:1fr;}
+    .gal-head{padding:0 24px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cring"></div>
+
+<a href="https://wa.me/919876543210?text=Hi%20Priya!%20I%27d%20like%20to%20book%20bridal%20makeup." class="wa-float" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Priya <span>Sharma</span></a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/919876543210?text=Hi!%20I%20want%20to%20book%20bridal%20makeup." class="nav-cta" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Bridal Makeup Artist · Mumbai</div>
+    <h1 class="hero-h1">
+      Make Every
+      <em>Bride Shine</em>
+      on Her Day
+    </h1>
+    <p class="hero-sub">Specializing in Indian bridal beauty — classical traditions, modern elegance, and looks that last from the mandap to midnight.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-pink">Book Your Look</a>
+      <a href="#gallery" class="btn-outline">See Portfolio</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hstat-num">500<span>+</span></div><div class="hstat-label">Happy Brides</div></div>
+      <div><div class="hstat-num">12<span>yr</span></div><div class="hstat-label">Experience</div></div>
+      <div><div class="hstat-num">50<span>+</span></div><div class="hstat-label">Cities</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img" src="Bridal portrait 💗.jfif" alt="Indian Bridal Makeup"/>
+    <div class="hero-accent">
+      <p>Currently Available For</p>
+      <strong>2025 Wedding Season ✦</strong>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-dot">↓</div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="intro-strip">
+  <div class="strip-track">
+    <div class="strip-item"><div class="strip-dot"></div>Bridal Makeup</div>
+    <div class="strip-item"><div class="strip-dot"></div>Engagement Looks</div>
+    <div class="strip-item"><div class="strip-dot"></div>Mehndi & Haldi</div>
+    <div class="strip-item"><div class="strip-dot"></div>HD Airbrush</div>
+    <div class="strip-item"><div class="strip-dot"></div>South Indian Bridal</div>
+    <div class="strip-item"><div class="strip-dot"></div>North Indian Classical</div>
+    <div class="strip-item"><div class="strip-dot"></div>Rajasthani Looks</div>
+    <div class="strip-item"><div class="strip-dot"></div>Destination Weddings</div>
+    <div class="strip-item"><div class="strip-dot"></div>Bridal Makeup</div>
+    <div class="strip-item"><div class="strip-dot"></div>Engagement Looks</div>
+    <div class="strip-item"><div class="strip-dot"></div>Mehndi & Haldi</div>
+    <div class="strip-item"><div class="strip-dot"></div>HD Airbrush</div>
+    <div class="strip-item"><div class="strip-dot"></div>South Indian Bridal</div>
+    <div class="strip-item"><div class="strip-dot"></div>North Indian Classical</div>
+    <div class="strip-item"><div class="strip-dot"></div>Rajasthani Looks</div>
+    <div class="strip-item"><div class="strip-dot"></div>Destination Weddings</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="svc-top rv">
+    <div>
+      <div class="sec-label">Our Services</div>
+      <h2 class="sec-title">What We <em>Offer</em></h2>
+      <div class="sec-line"></div>
+    </div>
+    <p class="svc-top-p">Every service is tailored to your culture, your outfit, and your unique vision of beauty.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="scard rv"><img src="Indian Bridal Makeup 2025.jfif" alt="Bridal"/><div class="scard-num">01</div><div class="scard-ov"><div class="scard-name">Bridal Makeup</div><div class="scard-desc">Full-day bridal look crafted to last. From mandap to midnight — traditional or modern fusion.</div><div class="scard-more">Explore</div></div></div>
+    <div class="scard rv" style="transition-delay:0.1s"><img src="10+ Incredible Bridal Makeup Artists In Chandigarh – Bookmark It! - SetMyWed.jfif" alt="Engagement"/><div class="scard-num">02</div><div class="scard-ov"><div class="scard-name">Engagement Look</div><div class="scard-desc">Luminous, fresh glam for your sagai day — perfectly matched to your lehenga or saree.</div><div class="scard-more">Explore</div></div></div>
+    <div class="scard rv" style="transition-delay:0.2s"><img src="b (2).jfif" alt="Trial"/><div class="scard-num">03</div><div class="scard-ov"><div class="scard-name">Pre-Wedding Trial</div><div class="scard-desc">Lock in your look before the big day. 100% confident and camera-ready.</div><div class="scard-more">Explore</div></div></div>
+    <div class="scard rv" style="transition-delay:0.05s"><img src="https://i.pinimg.com/736x/64/e3/c5/64e3c59e1600c63bbaab6b834e88b295.jpg" alt="Mehndi"/><div class="scard-num">04</div><div class="scard-ov"><div class="scard-name">Mehndi & Haldi Look</div><div class="scard-desc">Bright, vibrant, celebratory. Natural-finish looks that pop beautifully in photos.</div><div class="scard-more">Explore</div></div></div>
+    <div class="scard rv" style="transition-delay:0.15s"><img src="b (1).jfif" alt="Party"/><div class="scard-num">05</div><div class="scard-ov"><div class="scard-name">Bridal Party</div><div class="scard-desc">Coordinated looks for bridesmaids and family. Cohesive beauty for the whole party.</div><div class="scard-more">Explore</div></div></div>
+    <div class="scard rv" style="transition-delay:0.25s"><img src="download (4).jfif" alt="Destination"/><div class="scard-num">06</div><div class="scard-ov"><div class="scard-name">Destination Weddings</div><div class="scard-desc">Available across India & internationally. Udaipur, Goa, Rajasthan — we'll be there.</div><div class="scard-more">Explore</div></div></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gal-head rv">
+    <div>
+      <div class="sec-label">Portfolio</div>
+      <h2 class="sec-title">The <em>Art</em> of Indian<br/>Bridal Beauty</h2>
+      <div class="sec-line"></div>
+    </div>
+    <a href="#contact" class="gal-link">Book a Session →</a>
+  </div>
+  <div class="gal-wrap">
+    <div class="gtrack r1">
+      <div class="gitem"><img src="download (3).jfif" alt="Bridal"/><div class="gitem-ov"><span class="gitem-lbl">Classical Bridal</span></div></div>
+      <div class="gitem"><img src="download (4).jfif" alt="Royal"/><div class="gitem-ov"><span class="gitem-lbl">Royal Look</span></div></div>
+      <div class="gitem"><img src="Wedding is the most special day of anyone's life.jfif" alt="Eyes"/><div class="gitem-ov"><span class="gitem-lbl">Smoky Eyes</span></div></div>
+      <div class="gitem"><img src="Makeup tutorial.jfif" alt="Fusion"/><div class="gitem-ov"><span class="gitem-lbl">Fusion Look</span></div></div>
+      <div class="gitem"><img src="Bridal Beauty by fairy💍 _ Elegant & Timeless Makeup Looks.jfif" alt="Mehndi"/><div class="gitem-ov"><span class="gitem-lbl">Mehndi Look</span></div></div>
+      <div class="gitem"><img src="s (1).jpeg" alt="Bridal"/><div class="gitem-ov"><span class="gitem-lbl">Classical Bridal</span></div></div>
+      <div class="gitem"><img src="r1 (3).jpeg" alt="Royal"/><div class="gitem-ov"><span class="gitem-lbl">Royal Look</span></div></div>
+      <div class="gitem"><img src="r1 (1).jpeg" alt="Glow"/><div class="gitem-ov"><span class="gitem-lbl">Bridal Glow</span></div></div>
+      <div class="gitem"><img src="r1 (4).jpeg" alt="Eyes"/><div class="gitem-ov"><span class="gitem-lbl">Smoky Eyes</span></div></div>
+      <div class="gitem"><img src="s (2).jpeg" alt="Fusion"/><div class="gitem-ov"><span class="gitem-lbl">Fusion Look</span></div></div>
+      <div class="gitem"><img src="r1 (2).jpeg" alt="Artist"/><div class="gitem-ov"><span class="gitem-lbl">Mehndi Look</span></div></div>
+    </div>
+  </div>
+  <div class="gal-wrap">
+    <div class="gtrack r2">
+      <div class="gitem"><img src="r1 (5).jpeg" alt="Beauty"/><div class="gitem-ov"><span class="gitem-lbl">Beauty Shot</span></div></div>
+      <div class="gitem"><img src="m (3).jpeg" alt="Lehenga"/><div class="gitem-ov"><span class="gitem-lbl">Lehenga Look</span></div></div>
+      <div class="gitem"><img src="m (4).jpeg" alt="Glam"/><div class="gitem-ov"><span class="gitem-lbl">Glam Look</span></div></div>
+      <div class="gitem"><img src="h (2).jpeg"/><div class="gitem-ov"><span class="gitem-lbl">Haldi Day</span></div></div>
+      <div class="gitem"><img src="m (2).jpeg" alt="South"/><div class="gitem-ov"><span class="gitem-lbl">South Indian</span></div></div>
+      <div class="gitem"><img src="m (1).jpeg" alt="Traditional"/><div class="gitem-ov"><span class="gitem-lbl">Traditional</span></div></div>
+      <div class="gitem"><img src="h (1).jpeg" alt="Beauty"/><div class="gitem-ov"><span class="gitem-lbl">Beauty Shot</span></div></div>
+      <div class="gitem"><img src="a (4).jpeg" alt="Wedding"/><div class="gitem-ov"><span class="gitem-lbl">Wedding Day</span></div></div>
+      <div class="gitem"><img src="a (3).jpeg" alt="Traditional"/><div class="gitem-ov"><span class="gitem-lbl">Maharashtrian bride</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="abt-imgs rvl">
+    <img class="abt-main" src="a (1).jpeg" alt="Priya Sharma"/>
+    <div class="abt-badge"><div class="abt-badge-n">500+</div><div class="abt-badge-t">Happy<br/>Brides</div></div>
+    <img class="abt-sec" src="a (2).jpeg" alt="Work"/>
+  </div>
+  <div class="rvr">
+    <div class="sec-label">About the Artist</div>
+    <h2 class="sec-title">Hello, I'm <em>Priya</em></h2>
+    <div class="sec-line"></div>
+    <div class="abt-quote">"Every bride is my canvas — her joy is my masterpiece."</div>
+    <p class="abt-text">With over 12 years of experience across India, I've been part of 500+ weddings — from intimate family affairs to grand royal celebrations. My passion is celebrating the diverse beauty of Indian brides.</p>
+    <p class="abt-text">Trained in Mumbai and certified internationally, I blend traditional Indian beauty rituals with modern techniques to create looks that are timeless, HD-ready, and deeply personal.</p>
+    <div class="abt-tags">
+      <span class="atag">South Indian Bridal</span>
+      <span class="atag">North Indian Classical</span>
+      <span class="atag">Rajasthani Look</span>
+      <span class="atag">Airbrush Makeup</span>
+      <span class="atag">HD Makeup</span>
+      <span class="atag">Fusion Styles</span>
+    </div>
+    <div class="brand-row">
+      <span class="brand-lbl">Works With</span>
+      <span class="brand-n">SUGAR · L'Oréal · Lakme · MAC · Kryolan</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-hd rv">
+    <div class="sec-label">Real Brides, Real Love</div>
+    <h2 class="sec-title">What Our <em>Brides</em> Say</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="tgrid">
+    <div class="tcard rv">
+      <div class="tcard-stars">★★★★★</div>
+      <span class="tcard-q">"</span>
+      <p class="tcard-text">Priya made me feel like an absolute queen on my wedding day. The makeup lasted all 12 hours and looked flawless in every single photo. Every guest complimented me!</p>
+      <div class="tcard-auth"><img class="tavatar" src="https://images.unsplash.com/photo-1494790108755-2616b612b5c4?w=100&q=80" alt="Ananya"/><div><div class="tname">Ananya Reddy</div><div class="tevent">Hyderabad Wedding · 2024</div></div></div>
+    </div>
+    <div class="tcard rv" style="transition-delay:0.15s">
+      <div class="tcard-stars">★★★★★</div>
+      <span class="tcard-q">"</span>
+      <p class="tcard-text">I had a specific Rajasthani vision and Priya understood it completely. She enhanced my natural features while honoring our cultural tradition. Truly magical!</p>
+      <div class="tcard-auth"><img class="tavatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Meera"/><div><div class="tname">Meera Singhania</div><div class="tevent">Jaipur Wedding · 2024</div></div></div>
+    </div>
+    <div class="tcard rv" style="transition-delay:0.3s">
+      <div class="tcard-stars">★★★★★</div>
+      <span class="tcard-q">"</span>
+      <p class="tcard-text">From the trial session to the actual wedding, Priya was so professional. My South Indian bridal look was traditional yet beautifully elevated. Worth every rupee!</p>
+      <div class="tcard-auth"><img class="tavatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="Kavitha"/><div><div class="tname">Kavitha Nair</div><div class="tevent">Chennai Wedding · 2023</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="rv" style="margin-bottom:56px">
+    <div class="sec-label">Get in Touch</div>
+    <h2 class="sec-title">Book Your <em>Dream</em><br/>Bridal Look</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="cwrap">
+    <div class="rvl">
+      <div class="cleft">
+        <h3>Let's create something beautiful together</h3>
+        <p>Fill the form or reach out directly. I'd love to hear about your wedding and craft the perfect look for your special day.</p>
+        <div class="cdetails">
+          <div class="citem"><div class="cicon">📍</div><div><div class="clbl">Location</div><div class="cval">Mumbai — Travel Pan India</div></div></div>
+          <div class="citem"><div class="cicon">📞</div><div><div class="clbl">Phone</div><div class="cval">+91 98765 43210</div></div></div>
+          <div class="citem"><div class="cicon">✉️</div><div><div class="clbl">Email</div><div class="cval">priya@priyasharmamakeup.com</div></div></div>
+          <div class="citem"><div class="cicon">🕐</div><div><div class="clbl">Hours</div><div class="cval">Mon – Sun, 8 AM – 8 PM IST</div></div></div>
+        </div>
+        <a href="https://wa.me/919876543210?text=Hi%20Priya!%20I%27m%20interested%20in%20bridal%20makeup." class="wa-cta" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="rvr">
+      <div class="bform">
+        <h3>Book Your <em>Session</em></h3>
+        <div class="frow">
+          <div class="fg"><label>Your Name</label><input type="text" placeholder="Bride's full name"/></div>
+          <div class="fg"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX"/></div>
+        </div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+        <div class="frow">
+          <div class="fg"><label>Wedding Date</label><input type="date"/></div>
+          <div class="fg"><label>Wedding City</label><input type="text" placeholder="e.g. Mumbai, Jaipur"/></div>
+        </div>
+        <div class="fg">
+          <label>Service Required</label>
+          <select>
+            <option value="" disabled selected>Select a service</option>
+            <option>Bridal Makeup</option>
+            <option>Engagement Look</option>
+            <option>Pre-Wedding Trial</option>
+            <option>Mehndi & Haldi Look</option>
+            <option>Bridal Party Makeup</option>
+            <option>Destination Wedding</option>
+          </select>
+        </div>
+        <div class="fg"><label>Your Dream Look</label><textarea placeholder="Traditional, modern fusion, specific inspirations, outfit details..."></textarea></div>
+        <button class="fsub" id="fsub">Send Booking Request →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftop">
+    <a href="#hero" class="flogo">Priya <span>Sharma</span></a>
+    <ul class="flinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Book Now</a></li>
+    </ul>
+    <div class="fsocial">
+      <a href="#" class="fsoc">📷</a>
+      <a href="https://wa.me/919876543210" class="fsoc" target="_blank">💬</a>
+      <a href="#" class="fsoc">📘</a>
+      <a href="#" class="fsoc">▶</a>
+    </div>
+  </div>
+  <div class="fbot">
+    <p class="fcopy">© 2025 Priya Sharma Makeup Artistry · All Rights Reserved</p>
+    <p class="fmade">Made with <span>♥</span> for Every Indian Bride</p>
+  </div>
+</footer>
+
+<script>
+  const cur = document.getElementById('cursor'), cr = document.getElementById('cring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function a(){rx+=(mx-rx)*0.1;ry+=(my-ry)*0.1;cur.style.transform=`translate(${mx-4}px,${my-4}px)`;cr.style.transform=`translate(${rx-16}px,${ry-16}px)`;requestAnimationFrame(a);})();
+  document.querySelectorAll('a,button,.scard,.gitem,.tcard').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cr.style.width='52px';cr.style.height='52px';cr.style.opacity='0.25';});
+    el.addEventListener('mouseleave',()=>{cr.style.width='32px';cr.style.height='32px';cr.style.opacity='0.5';});
+  });
+  window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:0.1});
+  document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>obs.observe(el));
+  document.getElementById('fsub').addEventListener('click',function(){
+    this.textContent='✓ Request Sent!';
+    this.style.background='#22c55e';
+    setTimeout(()=>{this.textContent='Send Booking Request →';this.style.background='';},3000);
+  });
+</script>
+</body>
+</html>
